@@ -124,29 +124,35 @@ match it and the listener leaks forever.
 ### Ship production hooks (`src/sic_admin_xo/production/`)
 
 `OptimizedShipbuilding` grants an extra permanent hullmod slot by building the hidden
-`sic_admin_optimized_hull` hullmod into newly produced ships. There is no vanilla
-"ship produced" listener, and different mods produce ships in incompatible ways, so this is
-structured as one shared stamper plus one hook per production system:
+`sic_admin_optimized_hull` hullmod into newly produced ships. Different mods produce ships in
+incompatible ways, so this is structured as one shared stamper plus one hook per production
+system:
 
 - `ProducedShipStamper` — the only place that touches a variant. Clones non-`REFIT` variants
   before writing so a stock variant shared by many ships is never modified, and checks the
   player's `sic_admin_optimized_shipbuilding` skill level at fire time.
-- `VanillaProductionHook` — an `EconomyTickListener`. `CoreScript.doCustomProduction()` runs
-  from its own month-end listener and posts a `ProductionReportIntel` holding the same
-  `FleetMemberAPI` instances it just put into storage; running after it and reading that report
-  is the only handle on those ships.
+- `VanillaProductionHook` — a `CustomProductionListener` (new in 0.98.5).
+  `CoreScript.doCustomProduction()` moves the finished ships into the gathering point's storage,
+  then fires `reportCustomProductionGenerated(report, intel)` once, just before posting the
+  `ProductionReportIntel`. `intel.getData()` holds the same `FleetMemberAPI` instances that are
+  now in storage, so stamping them changes the delivered ships.
 - `AoTDProductionHook` — Ashes of the Domain replaces custom production wholesale with a
   continuous, every-frame system that posts its own `AoTDProductionReportIntel` (extends
-  `FleetLogIntel`, *not* `ProductionReportIntel`), so the vanilla hook never sees anything.
+  `FleetLogIntel`, *not* `ProductionReportIntel`) and never calls the vanilla listener.
   AoTD fires `AoTDProductionListenerAPI.onShipProductionFinished` from
   `AoTDProductionOrderData.addReward()`, after `variant.clear()` and before the ship enters
-  storage, which is exactly where a permamod survives.
+  storage, which is exactly where a permamod survives. Since the 0.98.5 AoTD update the
+  production system lives in Vaults of Knowledge (`aotd_vok` 6.0.0,
+  `data.kaysaar.aotd.vok.campaign.econ.produciton`), but the listener interface and
+  `AoTDProductionListenerUtils` stay in Theory of Toolbox, which VoK requires. So the hook still
+  implements ToT's interface and is still gated on `aotd_theory_of_toolbox`.
 - `ProductionHooks` — registers both from `onGameLoad`, transiently.
 
-`ProductionReportIntel` kept its data in protected fields with no getters in 0.98a (0.98.5 added
-`getData()`, `getGatheringPoint()` and others, plus a `CustomProductionListener`, so this could
-now be simplified). `ProductionReportAccess` reads them through `MethodHandles.privateLookupIn(...).findGetter(...)`. Two things rule out the
-obvious alternatives:
+Up to 0.3.1 the vanilla hook was an `EconomyTickListener` that scanned every
+`ProductionReportIntel` at month end and read its protected `data` field through
+`MethodHandles.privateLookupIn(...).findGetter(...)` (`ProductionReportAccess`, now deleted),
+because 0.98a had no getter and no production listener. What that taught, in case a protected
+field ever needs reading again:
 
 - **Declaring a class in the game's package does not work.** The JVM grants package access only
   between classes that share the package name *and* the defining class loader, and mod jars are

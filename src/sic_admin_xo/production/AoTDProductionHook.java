@@ -10,6 +10,9 @@ import data.kaysaar.aotd.tot.produciton.listeners.AoTDProductionListenerAPI;
  * AoTDProductionOrderData.addReward(), after variant.clear() and before the ship goes into storage,
  * so a permanent hullmod added here survives.
  *
+ * Since the 0.98.5 AoTD update that production system is in Vaults of Knowledge (aotd_vok), but
+ * it still fires this Theory of Toolbox interface, and VoK requires ToT.
+ *
  * Only touched when aotd_theory_of_toolbox is enabled - see ProductionHooks.
  */
 public class AoTDProductionHook implements AoTDProductionListenerAPI {

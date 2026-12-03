@@ -3,9 +3,9 @@
   "name": "SiC Admin XO", #Display Name
   "author": "Xepel", 
   "utility": false,
-  "version": "0.3.1",
+  "version": "0.3.2",
   "description": "Adds the Admin executive officer to Second-in-Command. Requires Second-in-Command.",
-  "gameVersion": "0.98a-RC8",
+  "gameVersion": "0.98.5a-RC9",
   "jars": [ "jars/SiCAdminXO.jar" ],
   "modPlugin": "sic_admin_xo.SiCAdministrationPlugin",
   "dependencies": [
