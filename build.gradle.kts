@@ -8,7 +8,7 @@ val starsectorPath= "../../";
 
 //The game install itself (jre and starsector-core). In this workspace it sits in a versioned folder next to mods/,
 //so it is separate from starsectorPath, which still locates mods/ and vmparams. After a game update, change the folder name here.
-val starsectorInstallPath = "$starsectorPath/Starsector 0.98.5a-RC4"
+val starsectorInstallPath = "$starsectorPath/Starsector 0.98.5a-RC9"
 
 //The name of the file that the code is compiled to. This will automatically place in to the /jars folder.
 //Make sure that the "jars" entry in your mod_info.json matches this.

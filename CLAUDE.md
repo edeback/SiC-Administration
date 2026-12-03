@@ -12,7 +12,7 @@ every skill and is the reference for intended behaviour.
 The repo sits in the modding workspace as `<workspace>/mods/SiC-Administration`. Two paths at
 the top of `build.gradle.kts` locate everything else. `starsectorPath` is `../../` (the
 workspace root) and finds `mods/`, where every other installed mod is a sibling under `../`, and
-`vmparams`. `starsectorInstallPath` is `$starsectorPath/Starsector 0.98.5a-RC4`, the game
+`vmparams`. `starsectorInstallPath` is `$starsectorPath/Starsector 0.98.5a-RC9`, the game
 install itself (`jre/` and `starsector-core/`, so the API jars and source). The install lives in
 a versioned folder since the 0.98.5 update; after the next game update, change the folder name
 in `starsectorInstallPath`. In an ordinary install, where `mods/` is inside the game folder,
@@ -61,7 +61,7 @@ source file imports. They are leftovers from the template and could be dropped.
 
 ### Reading the game's source
 
-The base game is closed-source, but `../../Starsector 0.98.5a-RC4/starsector-core/starfarer.api.zip` contains the full
+The base game is closed-source, but `../../Starsector 0.98.5a-RC9/starsector-core/starfarer.api.zip` contains the full
 source of `starfarer.api.jar`, including the `impl` package — `CoreScript`, the intel classes,
 the industry implementations. Unzip and grep it before guessing at vanilla behaviour. For other
 mods, several ship source under `mods/<mod>/src` or `jars/src.rar`; where they don't,
